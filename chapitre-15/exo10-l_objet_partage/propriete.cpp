@@ -56,35 +56,12 @@ int main() {
             if (proprietaire == m.id) {
                 proprietaire = 0;
                 resultat = "RENDU";
-                ++ignores; // mis à jour ci-dessous : non, compteur rendu non demandé au bilan
             } else {
                 resultat = "IGNORE";
                 ++ignores;
             }
         }
         std::cout << m.arrivee << ' ' << m.id << ' ' << m.action << ' ' << resultat << '\n';
-    }
-
-    // Correction du compteur ignores pour ne compter que les LACHER ignorés
-    accordes = 0;
-    refuses = 0;
-    ignores = 0;
-    proprietaire = 0;
-    for (const auto& m : messages) {
-        if (m.action == "PRENDRE") {
-            if (proprietaire == 0) {
-                proprietaire = m.id;
-                ++accordes;
-            } else {
-                ++refuses;
-            }
-        } else if (m.action == "LACHER") {
-            if (proprietaire == m.id) {
-                proprietaire = 0;
-            } else {
-                ++ignores;
-            }
-        }
     }
 
     std::cout << "ACCORDES " << accordes
